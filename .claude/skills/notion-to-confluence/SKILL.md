@@ -1,6 +1,10 @@
 ---
 name: notion-to-confluence
-description: Notion 문서를 Confluence로 복사. Notion MCP로 검색·조회하고, 이미지(signed URL)·mermaid 등 변환 불가 블록을 이미지로 변환해 Confluence에 생성. Keywords: notion, confluence, 복사, 마이그레이션, 문서, copy, migrate.
+description: >
+  Notion 문서를 Confluence로 복사. Notion MCP로 검색·조회하고,
+  이미지(signed URL)·mermaid 등 변환 불가 블록을 이미지로 변환해
+  Confluence에 생성.
+  Keywords: notion, confluence, 복사, 마이그레이션, 문서, copy, migrate.
 ---
 
 > **[Critical] 모든 Bash 명령은 본 스킬을 호출했을 때 시스템이 알려준 `Base directory for this skill: <SKILL_DIR>` 의 절대경로를 사용합니다. 상대경로(`.claude/skills/...`)는 Claude의 cwd에 따라 실패하므로 사용 금지.**

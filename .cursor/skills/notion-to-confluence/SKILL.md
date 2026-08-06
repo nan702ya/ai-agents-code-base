@@ -1,6 +1,10 @@
 ---
 name: notion-to-confluence
-description: Notion 문서를 Confluence로 복사. Notion MCP로 검색·조회하고, 이미지(signed URL)·mermaid 등 변환 불가 블록을 이미지로 변환해 Confluence에 생성. Keywords: notion, confluence, 복사, 마이그레이션, 문서, copy, migrate.
+description: >
+  Notion 문서를 Confluence로 복사. Notion MCP로 검색·조회하고,
+  이미지(signed URL)·mermaid 등 변환 불가 블록을 이미지로 변환해
+  Confluence에 생성.
+  Keywords: notion, confluence, 복사, 마이그레이션, 문서, copy, migrate.
 ---
 
 ## 0단계: 환경 점검
