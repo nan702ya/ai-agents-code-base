@@ -1,47 +1,117 @@
 #!/bin/bash
-set -e
+#
+# 공통 스킬을 Claude Code / Codex / Cursor 의 전역 스킬 폴더에 심볼릭 링크로 설치한다.
+#
+#   skills/<이름>/              공통 원본 — 세 에이전트 모두에 링크
+#   overrides/<agent>/<이름>/   해당 에이전트에만 적용되는 대체 버전
+#
+# 사본을 만들지 않으므로 저장소를 수정하면 세 에이전트에 즉시 반영된다.
+# 저장소에 없는 스킬(에이전트 전용)은 건드리지 않는다.
+#
+# 사용법:
+#   ./install.sh              설치
+#   ./install.sh --dry-run    수행할 작업만 출력
+#
+set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-SOURCE_CLAUDE="$SCRIPT_DIR/.claude"
-SOURCE_CURSOR="$SCRIPT_DIR/.cursor"
-SOURCE_CODEX="$SCRIPT_DIR/.codex"
-TARGET_CLAUDE_GLOBAL="$HOME/.claude"
-TARGET_CURSOR_GLOBAL="$HOME/.cursor"
-TARGET_CODEX_GLOBAL="$HOME/.codex"
+COMMON_DIR="$SCRIPT_DIR/skills"
+OVERRIDE_DIR="$SCRIPT_DIR/overrides"
 
-echo "Installing AI agent code-base configs..."
+DRY_RUN=0
+if [ "${1:-}" = "--dry-run" ]; then
+  DRY_RUN=1
+  echo "[dry-run] 실제로는 아무것도 변경하지 않습니다."
+  echo
+fi
 
-# Copy claude-dashboard.local.json and setting.json to ~/.claude/
-mkdir -p "$TARGET_CLAUDE_GLOBAL"
-cp "$SOURCE_CLAUDE/claude-dashboard.local.json" "$TARGET_CLAUDE_GLOBAL/"
-cp "$SOURCE_CLAUDE/setting.json" "$TARGET_CLAUDE_GLOBAL/"
-echo "  Copied claude-dashboard.local.json -> $TARGET_CLAUDE_GLOBAL/"
-echo "  Copied setting.json -> $TARGET_CLAUDE_GLOBAL/"
+run() {
+  if [ "$DRY_RUN" -eq 1 ]; then
+    echo "        \$ $*"
+  else
+    "$@"
+  fi
+}
 
-# Copy skills/ to ~/.claude/skills/ (preserve folder structure)
-mkdir -p "$TARGET_CLAUDE_GLOBAL/skills"
-rsync -a --exclude '.DS_Store' --exclude '.env' --exclude '.venv' "$SOURCE_CLAUDE/skills/" "$TARGET_CLAUDE_GLOBAL/skills/"
-echo "  Copied Claude skills/ -> $TARGET_CLAUDE_GLOBAL/skills/"
+# 설치 대상 스킬 이름 = 공통 ∪ 해당 에이전트 오버라이드
+list_names() {
+  local agent="$1"
+  {
+    ls -1 "$COMMON_DIR" 2>/dev/null || true
+    [ -d "$OVERRIDE_DIR/$agent" ] && ls -1 "$OVERRIDE_DIR/$agent" 2>/dev/null || true
+  } | sort -u
+}
 
-# Copy Cursor skills to ~/.cursor/skills/ (preserve folder structure)
-mkdir -p "$TARGET_CURSOR_GLOBAL/skills"
-rsync -a --exclude '.DS_Store' --exclude '.env' --exclude '.venv' "$SOURCE_CURSOR/skills/" "$TARGET_CURSOR_GLOBAL/skills/"
-echo "  Copied Cursor skills/ -> $TARGET_CURSOR_GLOBAL/skills/"
+link_skills() {
+  local agent="$1"
+  local target="$2/skills"
+  local backup="$2/skills.backup"
+  local name src dest note
 
-# Copy Codex skills to ~/.codex/skills/ (preserve folder structure)
-mkdir -p "$TARGET_CODEX_GLOBAL"
-mkdir -p "$TARGET_CODEX_GLOBAL/skills"
-rsync -a --exclude '.DS_Store' --exclude '.env' --exclude '.venv' "$SOURCE_CODEX/skills/" "$TARGET_CODEX_GLOBAL/skills/"
-echo "  Copied Codex skills/ -> $TARGET_CODEX_GLOBAL/skills/"
+  echo "  [$agent] $target"
+  run mkdir -p "$target"
 
-# Copy Codex global instructions to ~/.codex/AGENTS.md
-cp "$SOURCE_CODEX/AGENTS.md" "$TARGET_CODEX_GLOBAL/AGENTS.md"
-echo "  Copied Codex AGENTS.md -> $TARGET_CODEX_GLOBAL/AGENTS.md"
+  while IFS= read -r name; do
+    [ -n "$name" ] || continue
 
-echo "Done."
-echo ""
-echo "Project instruction files are not installed automatically."
-echo "Copy them into each actual project root when needed:"
-echo "  Claude: mkdir -p <project-root>/.claude && cp \"$SOURCE_CLAUDE/CLAUDE.md\" <project-root>/.claude/CLAUDE.md"
-echo "  Cursor: mkdir -p <project-root>/.cursor && cp \"$SOURCE_CURSOR/AGENTS.md\" <project-root>/.cursor/AGENTS.md"
-echo "  Codex:  cp \"$SOURCE_CODEX/AGENTS.md\" <project-root>/AGENTS.md"
+    if [ -d "$OVERRIDE_DIR/$agent/$name" ]; then
+      src="$OVERRIDE_DIR/$agent/$name"
+      note=" (override)"
+    else
+      src="$COMMON_DIR/$name"
+      note=""
+    fi
+    dest="$target/$name"
+
+    if [ -L "$dest" ]; then
+      run rm "$dest"
+    elif [ -e "$dest" ]; then
+      # 링크가 아닌 실제 사본 — 덮어쓰기 전에 옮겨 둔다.
+      run mkdir -p "$backup"
+      run rm -rf "$backup/$name"
+      run mv "$dest" "$backup/$name"
+      echo "      ! 기존 사본 백업 -> $backup/$name"
+    fi
+
+    run ln -s "$src" "$dest"
+    echo "      + $name$note"
+  done < <(list_names "$agent")
+
+  # 이 저장소를 가리키던 링크 중 원본이 사라진 것 정리
+  for dest in "$target"/*; do
+    [ -L "$dest" ] || continue
+    case "$(readlink "$dest")" in
+      "$SCRIPT_DIR"/*)
+        if [ ! -e "$dest" ]; then
+          run rm "$dest"
+          echo "      - 끊어진 링크 제거: $(basename "$dest")"
+        fi
+        ;;
+    esac
+  done
+}
+
+echo "공통 스킬 설치 (심볼릭 링크)"
+echo "  원본: $COMMON_DIR"
+echo
+link_skills claude "$HOME/.claude"
+link_skills codex  "$HOME/.codex"
+link_skills cursor "$HOME/.cursor"
+
+echo
+echo "에이전트 설정 파일 복사"
+run mkdir -p "$HOME/.claude" "$HOME/.codex"
+run cp "$SCRIPT_DIR/.claude/claude-dashboard.local.json" "$HOME/.claude/"
+run cp "$SCRIPT_DIR/.claude/setting.json"                "$HOME/.claude/"
+run cp "$SCRIPT_DIR/.codex/AGENTS.md"                    "$HOME/.codex/AGENTS.md"
+echo "      + ~/.claude/claude-dashboard.local.json"
+echo "      + ~/.claude/setting.json"
+echo "      + ~/.codex/AGENTS.md"
+
+echo
+echo "완료."
+echo
+echo "프로젝트 지시 파일은 자동 설치하지 않습니다. 필요한 프로젝트에서 직접 복사하세요:"
+echo "  Claude: mkdir -p <project>/.claude && cp \"$SCRIPT_DIR/.claude/CLAUDE.md\" <project>/.claude/CLAUDE.md"
+echo "  Cursor: mkdir -p <project>/.cursor && cp \"$SCRIPT_DIR/.cursor/AGENTS.md\" <project>/.cursor/AGENTS.md"
+echo "  Codex:  cp \"$SCRIPT_DIR/.codex/AGENTS.md\" <project>/AGENTS.md"
