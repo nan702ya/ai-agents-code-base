@@ -13,7 +13,7 @@ description: 변경사항 문서화 및 Context 전달 문서 작성을 수행�
 
 - 변경사항 기록 (CHANGELOG)
 - Repository README.md 파일 업데이트
-- Context 전달 문서 작성/업데이트 (HANDOFF.md)
+- Context 전달 문서 작성/업데이트 (`HANDOFF-<저장소 이름>.md`, 위치는 `handoff` 스킬 규칙을 따른다)
 - 관련 문서 최신화
 
 ## 문서화 원칙
@@ -46,7 +46,7 @@ description: 변경사항 문서화 및 Context 전달 문서 작성을 수행�
 - [버그 수정]
 ```
 
-**HANDOFF.md** (Context 전달)
+**HANDOFF-<저장소 이름>.md** (Context 전달) — 저장소 밖 상위 폴더에 둔다. 경로 산출·예전 `HANDOFF.md` 이전은 `handoff` 스킬을 따른다.
 ```markdown
 # Handoff: [프로젝트명]
 
@@ -91,7 +91,7 @@ description: 변경사항 문서화 및 Context 전달 문서 작성을 수행�
 
 **업데이트된 문서**:
 - CHANGELOG.md: [추가된 항목 수]
-- HANDOFF.md: [업데이트 여부]
+- HANDOFF-<저장소 이름>.md: [업데이트 여부]
 - 기타: [있으면]
 
 **다음 단계**: 워크플로 완료
@@ -116,7 +116,7 @@ document가 Large 사이클의 마지막 단계인 경우:
 
 **문서 업데이트**:
 - CHANGELOG.md
-- HANDOFF.md
+- HANDOFF-<저장소 이름>.md
 
 ---
 이슈: [issue_id]
