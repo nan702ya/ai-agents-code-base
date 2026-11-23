@@ -19,7 +19,9 @@ skills/                          # 공통 스킬 원본 — 세 에이전트 모
   learning-opportunity/SKILL.md  # 학습 기회 식별
   notion-to-confluence/          # Notion → Confluence 복사 (MCP 도구 사용)
   peer-review/SKILL.md           # 피어 리뷰
-  review/SKILL.md                # 코드 리뷰
+  review/SKILL.md                # 코드 리뷰 + 사용자 역할 리뷰
+  ux-checklist/SKILL.md          # UX 품질 기준 (사람이 찾은 문제를 항목으로 누적)
+  verify/SKILL.md                # 앱을 직접 실행해 수용 기준 검증
 
 .claude/
   CLAUDE.md                      # CTO 역할 정의 및 워크플로우 규칙 (프로젝트용)
@@ -96,4 +98,4 @@ cp .codex/AGENTS.md <project-root>/AGENTS.md
 - **Claude**: `CLAUDE.md`, `~/.claude/skills`, claude-dashboard
 - **Cursor**: `.cursor/AGENTS.md`, `~/.cursor/skills`
 - **Codex**: `AGENTS.md`, `~/.codex/skills`
-- **기본 워크플로우**: create-issue → explore → create-plan → execute → review → peer-review/document → close-issue
+- **기본 워크플로우**: create-issue → explore → create-plan → execute → verify → review → peer-review/document → close-issue
