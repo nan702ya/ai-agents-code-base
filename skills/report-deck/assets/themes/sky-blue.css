@@ -1,0 +1,88 @@
+/* ─────────────────────────────────────────────────────────────
+   테마: Sky Blue (밝은 표지)
+   Deep Blue 의 밝은 짝. 맑은 파랑(#2563eb)으로 구조를, 하늘색(#0a84c8)으로 핵심을 찍는다.
+   가볍고 산뜻한 공유·리뷰 자료용.
+   변수 이름은 모든 테마가 같다. 값만 바꾼다.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --tone: light;
+
+  /* 글자 · 중립색 */
+  --ink: #172036;
+  --ink-2: #344058;
+  --muted: #5a6680;
+  --faint: #8a95aa;
+  --ghost: #b5bdcc;
+  --line: #e0e7f1;
+  --line-2: #eaf0f7;
+  --bg: #f3f7fc;
+  --surface: #ffffff;
+  --surface-2: #f7faff;
+
+  /* 구조색 (번호 · 라벨 · 링크) */
+  --pri: #2563eb;
+  --pri-2: #3b82f6;
+  --pri-tint: #eff5ff;
+  --pri-line: #cddcfd;
+
+  /* 강조색 (결론 · 해결 · 핵심 수치) — 한 장에 한두 곳 */
+  --acc: #0a84c8;
+  --acc-deep: #066a9e;
+  --acc-tint: #e6f4fb;
+  --acc-line: #b6dff2;
+
+  /* 보조 강조색 — 나란한 두 판 중 두 번째(.alt). 상태색 초록과 겹치지 않는 청록/보라 */
+  --acc2: #6741d9;
+  --acc2-tint: #f1ecfc;
+  --acc2-line: #d6c9f6;
+
+  /* 상태색 — 의미 고정: 운영(ok) · 베타(warn) · 예정(plan) · 문제(risk) · 비활성(off) */
+  --ok: #0f7b5f;
+  --ok-tint: #e8f6f0;
+  --ok-line: #bfe5d5;
+  --warn: #a45a06;
+  --warn-tint: #fff7e6;
+  --warn-line: #f7d58c;
+  --plan: #2563eb;
+  --plan-tint: #eff5ff;
+  --risk: #c92a4b;
+  --risk-tint: #fdf0f3;
+  --risk-line: #f5ccd6;
+  --off: #9aa1b2;
+  --off-tint: #f1f3f7;
+
+  /* 표지 계열 장 .dark (표지 · 목차 · 섹션 · 시연 · 사례 · AS-WAS) */
+  --d-bg: #ffffff;
+  --d-bg-2: #eef5fe;
+  --d-surface: #ffffff;
+  --d-fill: rgba(37, 99, 235, .06);
+  --d-line: rgba(26, 31, 54, .07);
+  --d-line-2: rgba(26, 31, 54, .18);
+  --d-text: #172036;
+  --d-muted: #5a6680;
+  --d-acc: #2563eb;
+  --d-glow: rgba(56, 140, 240, .20);
+  --d-glow-2: rgba(14, 165, 233, .14);
+  --d-risk: #c92a4b;
+  --d-card: #eaf3fe;
+  --d-card-shadow: 0 10px 30px rgba(26, 31, 54, .06);
+  --d-cta: #172036;
+  --d-cta-text: #ffffff;
+
+  /* 밝은 장 안의 남색(--ink) 박스 위 글자 · 칸 (표 머리, 기둥 머리, 처리 박스, 연도 전환) */
+  --on-ink-acc: #93c5fd;
+  --on-ink-muted: #9fb0cc;
+  --on-ink-surface: #253352;
+
+  /* 논의 포인트 단색 장(L34) — 보조 강조색 바탕, 흰 글자 */
+  --say-bg: #6741d9;
+  --say-text: #ffffff;
+  --say-muted: rgba(255, 255, 255, .78);
+
+  /* 화면 밖 여백 · 쪽 표시 */
+  --letterbox: #e4e7ee;
+  --hud: rgba(80, 90, 110, .55);
+
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+          'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}

@@ -1,0 +1,88 @@
+/* ─────────────────────────────────────────────────────────────
+   테마: Graphite (기본 · 밝은 표지)
+   흑백 회색조 + 파랑 한 색. 장식 없이 내용만 보이게 하는 미니멀 버전.
+   구조색도 회색이라, 색은 강조(파랑)와 상태색에만 남는다.
+   변수 이름은 모든 테마가 같다. 값만 바꾼다.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --tone: light;
+
+  /* 글자 · 중립색 */
+  --ink: #111827;
+  --ink-2: #374151;
+  --muted: #6b7280;
+  --faint: #9ca3af;
+  --ghost: #c4c9d2;
+  --line: #e5e7eb;
+  --line-2: #eef0f3;
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --surface-2: #f9fafb;
+
+  /* 구조색 (번호 · 라벨 · 링크) */
+  --pri: #374151;
+  --pri-2: #4b5563;
+  --pri-tint: #f3f4f6;
+  --pri-line: #d8dbe0;
+
+  /* 강조색 (결론 · 해결 · 핵심 수치) — 한 장에 한두 곳 */
+  --acc: #2563eb;
+  --acc-deep: #1d4ed8;
+  --acc-tint: #eff4ff;
+  --acc-line: #cbdafc;
+
+  /* 보조 강조색 — 나란한 두 판 중 두 번째(.alt). 상태색 초록과 겹치지 않는 청록/보라 */
+  --acc2: #0e7c86;
+  --acc2-tint: #e6f5f6;
+  --acc2-line: #b5e0e3;
+
+  /* 상태색 — 의미 고정: 운영(ok) · 베타(warn) · 예정(plan) · 문제(risk) · 비활성(off) */
+  --ok: #0f7b5f;
+  --ok-tint: #e8f6f0;
+  --ok-line: #bfe5d5;
+  --warn: #a45a06;
+  --warn-tint: #fff7e6;
+  --warn-line: #f7d58c;
+  --plan: #2563eb;
+  --plan-tint: #eff4ff;
+  --risk: #c92a4b;
+  --risk-tint: #fdf0f3;
+  --risk-line: #f5ccd6;
+  --off: #9aa1b2;
+  --off-tint: #f1f3f7;
+
+  /* 표지 계열 장 .dark (표지 · 목차 · 섹션 · 시연 · 사례 · AS-WAS) */
+  --d-bg: #ffffff;
+  --d-bg-2: #f3f4f6;
+  --d-surface: #ffffff;
+  --d-fill: rgba(17, 24, 39, .04);
+  --d-line: rgba(26, 31, 54, .07);
+  --d-line-2: rgba(26, 31, 54, .18);
+  --d-text: #111827;
+  --d-muted: #6b7280;
+  --d-acc: #2563eb;
+  --d-glow: rgba(37, 99, 235, .10);
+  --d-glow-2: rgba(17, 24, 39, .06);
+  --d-risk: #c92a4b;
+  --d-card: #eff4ff;
+  --d-card-shadow: 0 10px 30px rgba(26, 31, 54, .06);
+  --d-cta: #111827;
+  --d-cta-text: #ffffff;
+
+  /* 밝은 장 안의 남색(--ink) 박스 위 글자 · 칸 (표 머리, 기둥 머리, 처리 박스, 연도 전환) */
+  --on-ink-acc: #93b4ff;
+  --on-ink-muted: #9ca3af;
+  --on-ink-surface: #1f2937;
+
+  /* 논의 포인트 단색 장(L34) — 보조 강조색 바탕, 흰 글자 */
+  --say-bg: #1f2937;   /* 논의 포인트 단색 장 — 회색 + 파랑 테마라 청록 대신 진한 회색 */
+  --say-text: #ffffff;
+  --say-muted: rgba(255, 255, 255, .78);
+
+  /* 화면 밖 여백 · 쪽 표시 */
+  --letterbox: #e4e7ee;
+  --hud: rgba(80, 90, 110, .55);
+
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+          'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}

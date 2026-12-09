@@ -1,0 +1,88 @@
+/* ─────────────────────────────────────────────────────────────
+   테마: Navy Cream (밝은 본문 · 남색 표지)
+   따뜻한 크림 바탕 본문 + 진한 남색 표지·섹션. 강조색 파랑, 보조 강조색 주황.
+   회고·랩업처럼 「잘한 점(파랑) / 생각해볼 점(주황)」 두 색 의미 체계를 쓰는 보고에 맞다.
+   변수 이름은 모든 테마가 같다. 값만 바꾼다.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --tone: light;
+
+  /* 글자 · 중립색 — 남색 계열 글자, 따뜻한 회색 선 */
+  --ink: #1e2a3f;
+  --ink-2: #384560;
+  --muted: #5d6576;
+  --faint: #8e94a0;
+  --ghost: #b9bcc3;
+  --line: #e4e1d8;
+  --line-2: #edeae2;
+  --bg: #f7f6f1;
+  --surface: #ffffff;
+  --surface-2: #fbfaf6;
+
+  /* 구조색 (번호 · 라벨 · 링크) — 차분한 남색 */
+  --pri: #3a4f7a;
+  --pri-2: #4a6296;
+  --pri-tint: #eef1f6;
+  --pri-line: #d3dae6;
+
+  /* 강조색 — 파랑 (잘한 점 · 결론 · 핵심 수치) */
+  --acc: #3d72cf;
+  --acc-deep: #2d5db3;
+  --acc-tint: #ecf2fc;
+  --acc-line: #c6d7f3;
+
+  /* 보조 강조색 — 주황 (생각해볼 점 · 논의 포인트) */
+  --acc2: #c06f30;
+  --acc2-tint: #fbf0e6;
+  --acc2-line: #efcfae;
+
+  /* 상태색 — 의미 고정 */
+  --ok: #2f7d5b;
+  --ok-tint: #e9f4ee;
+  --ok-line: #c2e1d0;
+  --warn: #a45a06;
+  --warn-tint: #fdf4e6;
+  --warn-line: #f2d39c;
+  --plan: #3a4f7a;
+  --plan-tint: #eef1f6;
+  --risk: #b8334a;
+  --risk-tint: #fbf1f1;
+  --risk-line: #eed1d4;
+  --off: #9a9fa9;
+  --off-tint: #f0eee8;
+
+  /* 표지 계열 장 .dark — 진한 남색, 무늬 없이 평평하게 */
+  --d-bg: #1e2a3f;
+  --d-bg-2: #1b263a;
+  --d-surface: #24314b;
+  --d-fill: rgba(255, 255, 255, .06);
+  --d-line: rgba(255, 255, 255, .07);
+  --d-line-2: rgba(255, 255, 255, .18);
+  --d-text: #f7f6f1;
+  --d-muted: #a9b1c2;
+  --d-acc: #e0914f;
+  --d-glow: rgba(255, 255, 255, .02);
+  --d-glow-2: rgba(255, 255, 255, .01);
+  --d-risk: #f08a8a;
+  --d-card: #24314b;
+  --d-card-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+  --d-cta: #f7f6f1;
+  --d-cta-text: #1e2a3f;
+
+  /* 밝은 장 안의 남색 박스 위 글자 · 칸 */
+  --on-ink-acc: #9cbcf3;
+  --on-ink-muted: #a3acbf;
+  --on-ink-surface: #2a3753;
+
+  /* 논의 포인트 단색 장(L34) — 보조 강조색 바탕 */
+  --say-bg: #cc7d3f;
+  --say-text: #1e2a3f;
+  --say-muted: rgba(30, 42, 63, .72);
+
+  /* 화면 밖 여백 · 쪽 표시 */
+  --letterbox: #e8e5dc;
+  --hud: rgba(80, 90, 110, .55);
+
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+          'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
