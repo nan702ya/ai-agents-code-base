@@ -23,6 +23,9 @@ skills/                          # 공통 스킬 원본 — 세 에이전트 모
   ux-checklist/SKILL.md          # UX 품질 기준 (사람이 찾은 문제를 항목으로 누적)
   verify/SKILL.md                # 앱을 직접 실행해 수용 기준 검증
 
+rules/                           # 모든 프로젝트에 적용할 공통 규칙 — Claude Code 전역에 링크
+  parallel-issues.md             # 독립 이슈는 worktree + sub agent로 병렬 진행
+
 .claude/
   CLAUDE.md                      # CTO 역할 정의 및 워크플로우 규칙 (프로젝트용)
   setting.json                   # 권한, 언어, 플러그인 설정
@@ -59,6 +62,7 @@ cd ai-agents-code-base
 |---|---|
 | `skills/*` → `~/.claude/skills/`, `~/.codex/skills/`, `~/.cursor/skills/` | 심볼릭 링크 |
 | `overrides/<agent>/*` → 해당 에이전트 전역 폴더 | 심볼릭 링크 (공통보다 우선) |
+| `rules/*.md` → `~/.claude/rules/` | 심볼릭 링크 (Claude Code 전용) |
 | `.claude/claude-dashboard.local.json`, `.claude/setting.json` | 복사 |
 | `.codex/AGENTS.md` → `~/.codex/AGENTS.md` | 복사 |
 
