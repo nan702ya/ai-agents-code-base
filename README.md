@@ -23,11 +23,8 @@ skills/                          # 공통 스킬 원본 — 세 에이전트 모
   ux-checklist/SKILL.md          # UX 품질 기준 (사람이 찾은 문제를 항목으로 누적)
   verify/SKILL.md                # 앱을 직접 실행해 수용 기준 검증
 
-rules/                           # 모든 프로젝트에 적용할 공통 규칙 — Claude Code 전역에 링크
-  parallel-issues.md             # 독립 이슈는 worktree + sub agent로 병렬 진행
-
 .claude/
-  CLAUDE.md                      # CTO 역할 정의 및 워크플로우 규칙 (프로젝트용)
+  CLAUDE.md                      # 모든 프로젝트에 적용할 공통 지시 — ~/.claude/CLAUDE.md 로 링크
   setting.json                   # 권한, 언어, 플러그인 설정
   claude-dashboard.local.json    # claude-dashboard 플러그인 설정
 .codex/AGENTS.md                 # Codex 지시 파일
@@ -62,7 +59,7 @@ cd ai-agents-code-base
 |---|---|
 | `skills/*` → `~/.claude/skills/`, `~/.codex/skills/`, `~/.cursor/skills/` | 심볼릭 링크 |
 | `overrides/<agent>/*` → 해당 에이전트 전역 폴더 | 심볼릭 링크 (공통보다 우선) |
-| `rules/*.md` → `~/.claude/rules/` | 심볼릭 링크 (Claude Code 전용) |
+| `.claude/CLAUDE.md` → `~/.claude/CLAUDE.md` | 심볼릭 링크 (기존 파일은 백업) |
 | `.claude/claude-dashboard.local.json`, `.claude/setting.json` | 복사 |
 | `.codex/AGENTS.md` → `~/.codex/AGENTS.md` | 복사 |
 
@@ -77,17 +74,14 @@ cd ai-agents-code-base
 
 ## 프로젝트 지시 파일
 
-프로젝트 지시 파일은 자동 설치하지 않습니다. 실제 사용할 프로젝트 루트가 이 저장소의
+Claude Code의 공통 지시는 전역 링크로 적용되므로 프로젝트에 복사하지 않습니다.
+Codex·Cursor의 프로젝트 지시 파일은 자동 설치하지 않습니다. 실제 사용할 프로젝트 루트가 이 저장소의
 상위 폴더라고 보장할 수 없기 때문입니다.
 
 Codex는 전역 기본 지시로 `~/.codex/AGENTS.md`를 사용하고, 프로젝트별 지시는 프로젝트 루트의
 `AGENTS.md`를 사용합니다.
 
 ```bash
-# Claude
-mkdir -p <project-root>/.claude
-cp .claude/CLAUDE.md <project-root>/.claude/CLAUDE.md
-
 # Cursor
 mkdir -p <project-root>/.cursor
 cp .cursor/AGENTS.md <project-root>/.cursor/AGENTS.md

@@ -4,7 +4,7 @@
 #
 #   skills/<이름>/              공통 원본 — 세 에이전트 모두에 링크
 #   overrides/<agent>/<이름>/   해당 에이전트에만 적용되는 대체 버전
-#   rules/<이름>.md             모든 프로젝트에 적용할 공통 규칙 — Claude Code 의 ~/.claude/rules 에 링크
+#   .claude/CLAUDE.md           모든 프로젝트에 적용할 공통 지시 — ~/.claude/CLAUDE.md 로 링크
 #
 # 사본을 만들지 않으므로 저장소를 수정하면 세 에이전트에 즉시 반영된다.
 # 저장소에 없는 스킬(에이전트 전용)은 건드리지 않는다.
@@ -18,7 +18,6 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 COMMON_DIR="$SCRIPT_DIR/skills"
 OVERRIDE_DIR="$SCRIPT_DIR/overrides"
-RULES_DIR="$SCRIPT_DIR/rules"
 
 DRY_RUN=0
 if [ "${1:-}" = "--dry-run" ]; then
@@ -98,29 +97,22 @@ remove_broken_links() {
   done
 }
 
-# 공통 규칙(rules/*.md)을 전역 규칙 폴더에 파일 단위로 링크한다. 저장소에 없는 규칙은 건드리지 않는다.
-link_rules() {
-  local target="$1/rules"
-  local backup="$1/rules.backup"
-  local src name dest
+# 공통 지시 파일을 전역 CLAUDE.md 로 링크한다. 링크가 아닌 기존 파일은 백업하고, 앞선 백업은 덮어쓰지 않는다.
+link_claude_md() {
+  local src="$SCRIPT_DIR/.claude/CLAUDE.md"
+  local dest="$HOME/.claude/CLAUDE.md"
+  local backup
 
-  echo "  [claude] $target"
-  run mkdir -p "$target"
-  for src in "$RULES_DIR"/*.md; do
-    [ -e "$src" ] || continue
-    name="$(basename "$src")"
-    dest="$target/$name"
-    if [ -L "$dest" ]; then
-      run rm "$dest"
-    elif [ -e "$dest" ]; then
-      run mkdir -p "$backup"
-      run mv "$dest" "$backup/$name"
-      echo "      ! 기존 사본 백업 -> $backup/$name"
-    fi
-    run ln -s "$src" "$dest"
-    echo "      + $name"
-  done
-  remove_broken_links "$target"
+  run mkdir -p "$HOME/.claude"
+  if [ -L "$dest" ]; then
+    run rm "$dest"
+  elif [ -e "$dest" ]; then
+    backup="$dest.backup.$(date +%Y%m%d-%H%M%S)"
+    run mv "$dest" "$backup"
+    echo "      ! 기존 파일 백업 -> $backup"
+  fi
+  run ln -s "$src" "$dest"
+  echo "      + ~/.claude/CLAUDE.md"
 }
 
 echo "공통 스킬 설치 (심볼릭 링크)"
@@ -131,10 +123,8 @@ link_skills codex  "$HOME/.codex"
 link_skills cursor "$HOME/.cursor"
 
 echo
-echo "공통 규칙 설치 (심볼릭 링크)"
-echo "  원본: $RULES_DIR"
-echo
-link_rules "$HOME/.claude"
+echo "공통 지시 파일 설치 (심볼릭 링크)"
+link_claude_md
 
 echo
 echo "에이전트 설정 파일 복사"
@@ -150,6 +140,5 @@ echo
 echo "완료."
 echo
 echo "프로젝트 지시 파일은 자동 설치하지 않습니다. 필요한 프로젝트에서 직접 복사하세요:"
-echo "  Claude: mkdir -p <project>/.claude && cp \"$SCRIPT_DIR/.claude/CLAUDE.md\" <project>/.claude/CLAUDE.md"
 echo "  Cursor: mkdir -p <project>/.cursor && cp \"$SCRIPT_DIR/.cursor/AGENTS.md\" <project>/.cursor/AGENTS.md"
 echo "  Codex:  cp \"$SCRIPT_DIR/.codex/AGENTS.md\" <project>/AGENTS.md"
